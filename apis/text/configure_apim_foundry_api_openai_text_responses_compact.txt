@@ -2,9 +2,6 @@ OpenAI Text Responses Compact
 ---------------------------------------
 /openai/responses/compact?api-version={api-version}
 ---------------------------------------
-<set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
-<rewrite-uri template="@($"/openai/responses/compact?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
----------------------------------------
 <policies>
     <inbound>
         <base />

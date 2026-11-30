@@ -2,14 +2,6 @@ OpenAI Text V1 Completions
 ---------------------------------------
 /openai/v1/chat/completions
 ---------------------------------------
-<rewrite-uri template="/openai/v1/chat/completions" copy-unmatched-params="false" />
-<set-variable name="jsonBody" value="@{
-	var body = context.Request.Body.As<JObject>(preserveContent: true);
-	body["temperature"] = 1;   // <-- overwrite here
-	return body.ToString();
-}" />
-<set-body>@((string)context.Variables["jsonBody"])</set-body>
----------------------------------------
 <policies>
     <inbound>
         <base />

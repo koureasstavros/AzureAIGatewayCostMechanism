@@ -2,12 +2,7 @@ OpenAI Text Embeddings
 ---------------------------------------
 /openai/deployments/{deployment}/embeddings?api-version={api-version}
 ---------------------------------------
-<set-variable name="deploymentName" value="@(context.Request.MatchedParameters["deployment"])" />
-<set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
-<rewrite-uri template="@($"/openai/deployments/{context.Variables["deploymentName"]}/embeddings?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
----------------------------------------
 <policies>
-    <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>
         <base />
         <set-variable name="deploymentName" value="@(context.Request.MatchedParameters["deployment"])" />

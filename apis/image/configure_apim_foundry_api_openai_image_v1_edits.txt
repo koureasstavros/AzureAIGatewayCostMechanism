@@ -2,8 +2,6 @@ OpenAI Image V1 Edits
 ---------------------------------------
 /openai/v1/images/edits
 ---------------------------------------
-<rewrite-uri template="/openai/v1/images/edits" copy-unmatched-params="false" />
----------------------------------------
 <policies>
     <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>

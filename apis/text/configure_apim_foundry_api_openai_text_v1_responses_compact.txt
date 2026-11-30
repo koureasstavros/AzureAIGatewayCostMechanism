@@ -2,8 +2,6 @@ OpenAI Text V1 Responses Compact
 ---------------------------------------
 /openai/v1/responses
 ---------------------------------------
-<rewrite-uri template="/openai/v1/responses/compact" copy-unmatched-params="false" />
----------------------------------------
 <policies>
     <inbound>
         <base />

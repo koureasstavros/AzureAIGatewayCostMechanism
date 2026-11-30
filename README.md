@@ -2,7 +2,7 @@
 language: ["en"]
 tags: ["ai", "azure", "gateway", "foundry", "apim", "policy", "control", "report", "budget", "user-cost"]
 license: "apache-2.0"
-version: v0.0.42
+version: v0.0.43
 ---
 
 # 💸 Azure AI Gateway Cost Mechanism
@@ -53,13 +53,10 @@ It also supports multiple providers, including:
 
 This setup can also be used behind AI developer tools such as:
 
-- **VS Code GitHub Copilot**
-- **VS Code OpenAI Codex**
-- **VS Code Anthropic Claude Code**
-- **GitHub Copilot desktop**
-- **OpenAI Codex desktop**
-- **Anthropic Claude Code desktop**
-- **AI Libraries**
+- **GitHub Copilot [VS Code extension, CLI, Desktop]**
+- **OpenAI Codex [VS Code extension, CLI, Desktop]**
+- **Anthropic Claude Code [VS Code extension, CLI, Desktop]**
+- **AI Connection [Frameworks, Libraries]**
 
 `AIGatewayAITool`: Example AI Tool request flow and API testing through the gateway.
 ![AIGatewayAITool](material/aitool.png)
@@ -86,6 +83,8 @@ The mechanism can count and report:
 - - Input Cache Write tokens
 - - Output tokens
 - - Output Reasoning tokens
+- **Embeddings**
+- - Tokens
 - **Image**
 - - Objects
 - **Audio**

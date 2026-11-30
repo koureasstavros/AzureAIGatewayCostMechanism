@@ -1,8 +1,12 @@
 # Changelog
 
+## v0.0.43 - 2026-11-30
+
+- Refactored all apis by removing informative duplicate redirection part
+
 ## v0.0.42 - 2026-11-27
 
-- Aligned schema, format and variables 
+- Aligned schema, format and variables
 
 ## v0.0.41 - 2026-11-27
 

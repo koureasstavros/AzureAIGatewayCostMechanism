@@ -2,15 +2,6 @@ OpenAI Audio V1 Translations
 ---------------------------------------
 /openai/v1/audio/translations
 ---------------------------------------
-<rewrite-uri template="/openai/v1/audio/translations" copy-unmatched-params="false" />
-<set-variable name="requestBody" value="@{
-	var body = context.Request.Body.As<JObject>(preserveContent: true);
-	body["response_format"] = "verbose_json";   // <-- overwrite here
-	return body.ToString();
-}" />
-<!-- Replace request body -->
-<set-body>@((string)context.Variables["requestBody"])</set-body>
----------------------------------------
 <policies>
     <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>

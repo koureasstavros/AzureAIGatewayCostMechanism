@@ -2,8 +2,6 @@ OpenAI Text V1 Responses
 ---------------------------------------
 /openai/v1/responses
 ---------------------------------------
-<rewrite-uri template="/openai/v1/responses" copy-unmatched-params="false" />
----------------------------------------
 <policies>
     <inbound>
         <base />

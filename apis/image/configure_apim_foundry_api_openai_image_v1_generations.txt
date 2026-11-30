@@ -2,14 +2,12 @@ OpenAI Image V1 Generations
 ---------------------------------------
 /openai/v1/images/generations
 ---------------------------------------
-<rewrite-uri template="/openai/v1/images/generations" copy-unmatched-params="false" />
----------------------------------------
 <policies>
     <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>
         <base />
 		<rewrite-uri template="/openai/v1/images/generations" copy-unmatched-params="false" />
-<!-- 1. Extract boundary from Content-Type header -->
+        <!-- 1. Extract boundary from Content-Type header -->
 		<set-variable name="boundary" value="@{
 			string contentType = context.Request.Headers.GetValueOrDefault("Content-Type", "");
 			var match = System.Text.RegularExpressions.Regex.Match(contentType, "boundary=(?:\"([^\"]+)\"|([^;]+))");

@@ -2,8 +2,6 @@ OpenAI Text V1 Embeddings
 ---------------------------------------
 /openai/v1/embeddings
 ---------------------------------------
-<rewrite-uri template="/openai/v1/embeddings" copy-unmatched-params="false" />
----------------------------------------
 <policies>
     <inbound>
         <base />

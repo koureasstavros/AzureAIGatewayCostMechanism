@@ -2,25 +2,6 @@ OpenAI Text Completions
 ---------------------------------------
 /openai/deployments/{deployment}/chat/completions?api-version={api-version}" copy-unmatched-params="false" />
 ---------------------------------------
-<set-variable name="deploymentName" value="@(context.Request.MatchedParameters["deployment"])" />
-<set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
-<rewrite-uri template="@($"/openai/deployments/{context.Variables["deploymentName"]}/chat/completions?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
-<set-variable name="requestBody" value="@{
-	var body = context.Request.Body.As<JObject>(preserveContent: true);
-	body["temperature"] = 1;   // <-- overwrite here
-	bool isStreamingRequest = body["stream"]?.Value<bool>() ?? false;
-	if (isStreamingRequest)
-	{
-		body["stream_options"] = new JObject
-		{
-			["include_usage"] = true // <-- overwrite here
-		};
-	}
-	return body.ToString();
-}" />
-<!-- Replace request body -->
-<set-body>@((string)context.Variables["requestBody"])</set-body>
----------------------------------------
 <policies>
     <inbound>
         <base />

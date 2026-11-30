@@ -2,11 +2,7 @@ OpenAI Video V1 Generations
 ---------------------------------------
 /openai/v1/videos/{video-id}/remix
 ---------------------------------------
-<set-variable name="videoId" value="@(context.Request.MatchedParameters["video-id"])" />        
-<rewrite-uri template="@($"/openai/v1/videos/{context.Variables["videoId"]}/remix")" copy-unmatched-params="false" />
----------------------------------------
 <policies>
-    <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>
         <base />
         <set-variable name="videoId" value="@(context.Request.MatchedParameters["video-id"])" />        

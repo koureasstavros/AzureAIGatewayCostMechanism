@@ -2,8 +2,6 @@ Anthropic Text Messages
 ---------------------------------------
 /anthropic/messages
 ---------------------------------------
-<rewrite-uri template="/anthropic/messages" copy-unmatched-params="false" />
----------------------------------------
 <policies>
     <inbound>
         <base />

@@ -2,10 +2,7 @@ OpenAI Video V1 Generations
 ---------------------------------------
 /openai/v1/videos
 ---------------------------------------
-<rewrite-uri template="/openai/v1/videos" copy-unmatched-params="false" />
----------------------------------------
 <policies>
-    <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>
         <base />
         <rewrite-uri template="/openai/v1/videos" copy-unmatched-params="false" />

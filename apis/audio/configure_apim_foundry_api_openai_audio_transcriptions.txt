@@ -2,17 +2,6 @@ OpenAI Audio Transcriptions
 ---------------------------------------
 /openai/deployments/{deployment}/audio/transcriptions?api-version={api-version}
 ---------------------------------------
-<set-variable name="deploymentName" value="@(context.Request.MatchedParameters["deployment"])" />
-<set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
-<rewrite-uri template="@($"/openai/deployments/{context.Variables["deploymentName"]}/audio/transcriptions?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
-<set-variable name="requestBody" value="@{
-	var body = context.Request.Body.As<JObject>(preserveContent: true);
-	body["response_format"] = "verbose_json";   // <-- overwrite here
-	return body.ToString();
-}" />
-<!-- Replace request body -->
-<set-body>@((string)context.Variables["requestBody"])</set-body>
----------------------------------------
 <policies>
     <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>

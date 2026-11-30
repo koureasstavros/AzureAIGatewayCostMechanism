@@ -2,8 +2,25 @@ OpenAI Video V1 Generations
 ---------------------------------------
 /openai/v1/videos/{video-id}/content
 ---------------------------------------
-<set-variable name="videoId" value="@(context.Request.MatchedParameters["video-id"])" />        
-<rewrite-uri template="@($"/openai/v1/videos/{context.Variables["videoId"]}/content")" copy-unmatched-params="false" />
+<policies>
+    <inbound>
+        <base />
+        <set-variable name="videoId" value="@(context.Request.MatchedParameters["video-id"])" />
+        <rewrite-uri template="@($"/openai/v1/videos/{context.Variables["videoId"]}/content")" copy-unmatched-params="false" />
+    </inbound>
+    <!-- Control if and how the requests are forwarded to services  -->
+    <backend>
+        <base />
+    </backend>
+    <!-- Customize the responses -->
+    <outbound>
+        <base />
+    </outbound>
+    <!-- Handle exceptions and customize error responses  -->
+    <on-error>
+        <base />
+    </on-error>
+</policies>
 ---------------------------------------
 NO POST RAW CONTENT
 ---------------------------------------
