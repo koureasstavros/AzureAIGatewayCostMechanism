@@ -1,6 +1,6 @@
 Evaluation Results Start Pending Upload
 ---------------------------------------
-POST /api/projects/{project}/evaluationResults/{name}/versions/{version}/startPendingUpload?api-version={api-version}
+POST /api/projects/{project}/evaluationResults/{eval}/versions/{version}/startPendingUpload?api-version={api-version}
 ---------------------------------------
 Gets the upload details needed to store Red Teams scan results.
 ---------------------------------------
@@ -13,10 +13,10 @@ Gets the upload details needed to store Red Teams scan results.
         <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
         <authentication-managed-identity resource="https://ai.azure.com" />
         <set-variable name="projectName" value="@(context.Request.MatchedParameters["project"])" />
-        <set-variable name="resultName" value="@(context.Request.MatchedParameters["name"])" />
+        <set-variable name="evalId" value="@(context.Request.MatchedParameters["eval"])" />
         <set-variable name="versionName" value="@(context.Request.MatchedParameters["version"])" />
         <set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
-        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/evaluationResults/{context.Variables["resultName"]}/versions/{context.Variables["versionName"]}/startPendingUpload?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
+        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/evaluationResults/{context.Variables["evalId"]}/versions/{context.Variables["versionName"]}/startPendingUpload?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
     </inbound>
     <backend>
         <base />
@@ -28,3 +28,21 @@ Gets the upload details needed to store Red Teams scan results.
         <base />
     </on-error>
 </policies>
+---------------------------------------
+{
+    "pendingUploadType": "TemporaryBlobReference"
+}
+---------------------------------------
+{
+    "blobReferenceForConsumption": {
+        "blobUri": "https://sa73gpn5inbdxhy.blob.core.windows.net:443/hub-gpe-sh-767f2c6e-0092-55da-b8df-c08e225304c9",
+        "storageAccountArmId": "/subscriptions/2ab15620-f8f0-4e5c-8c94-70f19b4adfc3/resourceGroups/hobov3_3d0b5eb1-4c72-4087-b4e2-47e41834abc9/providers/Microsoft.Storage/storageAccounts/sa73gpn5inbdxhy",
+        "credential": {
+            "credentialType": "SAS",
+            "sasUri": "https://sa73gpn5inbdxhy.blob.core.windows.net/hub-gpe-sh-767f2c6e-0092-55da-b8df-c08e225304c9?skoid=c00a09df-240a-4c82-ae25-3b5f8c1b5103&sktid=33e01921-4d64-4f8c-a055-5bdaffd5e33d&skt=2026-11-30T11%3A35%3A23Z&ske=2026-12-01T03%3A45%3A23Z&sks=b&skv=2025-01-05&sv=2025-01-05&st=2026-11-30T11%3A35%3A23Z&se=2026-11-30T19%3A45%3A23Z&sr=c&sp=rcwl&sig=eX1sOcJtOw9DNu0HF6UH0KsF%2BHytwjDoDjL3z%2B3lkZE%3D",
+            "wasbsUri": null
+        },
+        "isSingleFile": false
+    },
+    "temporaryDataReferenceId": "8700a6d0-b842-4f52-86d4-60b5de019ca4"
+}

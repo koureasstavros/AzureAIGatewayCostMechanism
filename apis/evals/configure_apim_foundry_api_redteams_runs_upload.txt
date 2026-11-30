@@ -26,3 +26,34 @@ Creates a Foundry Red Teams scan-run record for the evaluation.
         <base />
     </on-error>
 </policies>
+---------------------------------------
+{
+    "displayName":"security-scan"
+}
+---------------------------------------
+{
+    "target": null,
+    "numTurns": 1,
+    "attackStrategies": [],
+    "simulationOnly": false,
+    "riskCategories": [],
+    "applicationScenario": "",
+    "id": "28804fbb-e07b-4b5e-bfcf-2f2ba05b0d37",
+    "displayName": "security-scan",
+    "data": null,
+    "tags": {},
+    "properties": {
+        "runType": "eval_run",
+        "_azureml.evaluation_run": "evaluation.service",
+        "_azureml.evaluate_artifacts": "[{\"path\": \"instance_results.json\", \"type\": \"table\"}]",
+        "redteaming": "asr"
+    },
+    "status": "NotStarted",
+    "outputs": {},
+    "systemData": {
+        "createdAt": "11/30/2026 10:58:37 +00:00",
+        "createdBy": "9f12ab4a-2d69-4730-b7df-1d28b02f87ec",
+        "modifiedAt": "",
+        "modifiedBy": "9f12ab4a-2d69-4730-b7df-1d28b02f87ec"
+    }
+}

@@ -1,0 +1,66 @@
+Evaluation Results Save
+---------------------------------------
+PATCH /api/projects/{project}/evaluationResults/{eval}/versions/{version}?api-version={api-version}
+---------------------------------------
+Saves the scan result reference on the evaluation result version.
+---------------------------------------
+<policies>
+    <inbound>
+        <base />
+        <!-- strip the caller's credentials so only the managed-identity token is sent -->
+        <set-header name="Authorization" exists-action="delete" />
+        <set-header name="api-key" exists-action="delete" />
+        <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+        <authentication-managed-identity resource="https://ai.azure.com" />
+        <set-variable name="projectName" value="@(context.Request.MatchedParameters["project"])" />
+        <set-variable name="evalId" value="@(context.Request.MatchedParameters["eval"])" />
+        <set-variable name="versionName" value="@(context.Request.MatchedParameters["version"])" />
+        <set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
+        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/evaluationResults/{context.Variables["evalId"]}/versions/{context.Variables["versionName"]}?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>
+---------------------------------------
+{
+  "blobUri": "<blob URI returned by startPendingUpload>",
+  "resultType": "Redteam",
+  "metrics": {
+    "<metric-name>": 0.0
+  }
+}
+---------------------------------------
+{
+    "type": "evaluationresults",
+    "name": "f027802d-51ce-4529-b839-00bd36f0b6c9",
+    "stage": "Development",
+    "version": "1",
+    "id": "azureai://accounts/hub-gpe-shared-eastus2-001/projects/proj-gpe-shared-eastus2-001/evaluationresults/f027802d-51ce-4529-b839-00bd36f0b6c9/versions/1",
+    "createdBy": {
+        "userObjectId": "12759f37-dff8-4d1d-8b5d-61c0d83d407b",
+        "userTenantId": "687e2589-2c25-4692-96ca-24a5047361a5",
+        "userName": "9f12ab4a-2d69-4730-b7df-1d28b02f87ec"
+    },
+    "modifiedBy": {
+        "userObjectId": "12759f37-dff8-4d1d-8b5d-61c0d83d407b",
+        "userTenantId": "687e2589-2c25-4692-96ca-24a5047361a5",
+        "userName": "9f12ab4a-2d69-4730-b7df-1d28b02f87ec"
+    },
+    "capabilities": [
+        "UriFolder"
+    ],
+    "createdTime": "2026-11-30T11:46:04.8537456+00:00",
+    "modifiedTime": "2026-11-30T11:46:53.8782113+00:00",
+    "blobUri": "<blob URI returned by startPendingUpload>",
+    "resultType": "Redteam",
+    "metrics": {
+        "<metric-name>": 0
+    }
+}

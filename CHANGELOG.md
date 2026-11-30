@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.45 - 2026-11-30
+
+- Improved evaluation and redteam apis
+
 ## v0.0.44 - 2026-11-30
 
 - Added Foundry Red Teams evaluation APIs
