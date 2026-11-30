@@ -1,0 +1,28 @@
+Synchronous Evals Run
+---------------------------------------
+POST /api/projects/{project}/sync_evals:run?api-version={api-version}
+---------------------------------------
+Scores the target's responses in a synchronous evaluation run.
+---------------------------------------
+<policies>
+    <inbound>
+        <base />
+        <!-- strip the caller's credentials so only the managed-identity token is sent -->
+        <set-header name="Authorization" exists-action="delete" />
+        <set-header name="api-key" exists-action="delete" />
+        <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+        <authentication-managed-identity resource="https://ai.azure.com" />
+        <set-variable name="projectName" value="@(context.Request.MatchedParameters["project"])" />
+        <set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
+        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/sync_evals:run?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

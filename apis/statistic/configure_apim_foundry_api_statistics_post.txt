@@ -1,6 +1,6 @@
 Generic Statistics
 ---------------------------------------
-/statistics
+POST /statistics
 ---------------------------------------
 <policies>
 	<inbound>

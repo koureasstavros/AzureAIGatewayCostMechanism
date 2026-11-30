@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.0.44 - 2026-11-30
+
+- Added Foundry Red Teams evaluation APIs
+- Refactored all apis by adding informative action part and description part
+
 ## v0.0.43 - 2026-11-30
 
 - Refactored all apis by removing informative duplicate redirection part

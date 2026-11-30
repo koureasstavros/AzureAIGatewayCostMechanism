@@ -1,6 +1,8 @@
-OpenAI Evals New Runs
+OpenAI Evals New Runs Run
 ---------------------------------------
-/api/projects/{project}/openai/evals/{eval}/runs/{run}?api-version={api-version}
+GET /api/projects/{project}/openai/evals/{eval}/runs/{run}?api-version={api-version}
+---------------------------------------
+Retrieves the status and results for a specific evaluation run.
 ---------------------------------------
 <policies>
     <inbound>

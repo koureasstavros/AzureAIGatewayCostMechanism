@@ -1,9 +1,10 @@
 OpenAI Audio V1 Transcriptions
 ---------------------------------------
-/openai/v1/audio/transcriptions
+POST /openai/v1/audio/transcriptions
+---------------------------------------
+Send a audio file, and the model will generate the text into this file. The Audio API can be used for single-turn shots.
 ---------------------------------------
 <policies>
-    <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>
         <base />
 		<rewrite-uri template="/openai/v1/audio/transcriptions" copy-unmatched-params="false" />

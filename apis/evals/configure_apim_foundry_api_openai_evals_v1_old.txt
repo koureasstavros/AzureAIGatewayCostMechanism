@@ -1,6 +1,8 @@
 OpenAI Evals V1 Old
 ---------------------------------------
-/openai/v1/evals
+POST /openai/v1/evals
+---------------------------------------
+Provides access to evaluation definitions through the legacy OpenAI Evals API v1.
 ---------------------------------------
 <policies>
     <inbound>

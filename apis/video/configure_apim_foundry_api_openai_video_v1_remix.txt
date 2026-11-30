@@ -1,6 +1,8 @@
 OpenAI Video V1 Generations
 ---------------------------------------
-/openai/v1/videos/{video-id}/remix
+POST /openai/v1/videos/{video-id}/remix
+---------------------------------------
+Send the video id with a text prompt, and the model will generate a new video file based on the new text prompt and the referenced video file. The Video API can be used for single-turn shots.
 ---------------------------------------
 <policies>
     <inbound>

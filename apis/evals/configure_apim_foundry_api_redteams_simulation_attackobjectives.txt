@@ -1,0 +1,28 @@
+Red Teams Simulation Attack Objectives
+---------------------------------------
+GET /api/projects/{project}/redTeams/simulation/attackobjectives?api-version={api-version}
+---------------------------------------
+Fetches the generated attack objectives available for Red Teams simulations.
+---------------------------------------
+<policies>
+    <inbound>
+        <base />
+        <!-- strip the caller's credentials so only the managed-identity token is sent -->
+        <set-header name="Authorization" exists-action="delete" />
+        <set-header name="api-key" exists-action="delete" />
+        <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+        <authentication-managed-identity resource="https://ai.azure.com" />
+        <set-variable name="projectName" value="@(context.Request.MatchedParameters["project"])" />
+        <set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
+        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/redTeams/simulation/attackobjectives?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

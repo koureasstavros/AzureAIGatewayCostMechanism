@@ -1,6 +1,8 @@
 OpenAI Evals New
 ---------------------------------------
-/api/projects/{project}/openai/evals?api-version={api-version}
+POST /api/projects/{project}/openai/evals?api-version={api-version}
+---------------------------------------
+Creates or lists evaluation definitions using the OpenAI Evals API.
 ---------------------------------------
 <policies>
     <inbound>

@@ -1,6 +1,8 @@
 OpenAI Video V1 Generations
 ---------------------------------------
-/openai/v1/videos
+POST /openai/v1/videos
+---------------------------------------
+Send the text prompt, and the model will generate the video file based on the text prompt. The Video API can be used for single-turn shots.
 ---------------------------------------
 <policies>
     <inbound>

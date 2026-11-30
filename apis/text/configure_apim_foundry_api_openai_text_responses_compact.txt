@@ -1,6 +1,8 @@
 OpenAI Text Responses Compact
 ---------------------------------------
-/openai/responses/compact?api-version={api-version}
+POST /openai/responses/compact?api-version={api-version}
+---------------------------------------
+Send the last response id, and the model will compact the conversation chain.
 ---------------------------------------
 <policies>
     <inbound>

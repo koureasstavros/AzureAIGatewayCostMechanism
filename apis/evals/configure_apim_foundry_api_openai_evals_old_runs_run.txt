@@ -1,6 +1,8 @@
 OpenAI Evals Old Runs Run
 ---------------------------------------
-/openai/evals/{eval}/runs/{run}?api-version={api-version}
+GET /openai/evals/{eval}/runs/{run}?api-version={api-version}
+---------------------------------------
+Retrieves a specific run's status and results from the legacy OpenAI Evals API.
 ---------------------------------------
 <policies>
     <inbound>

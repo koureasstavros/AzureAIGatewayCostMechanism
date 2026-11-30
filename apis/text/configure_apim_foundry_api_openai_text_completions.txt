@@ -1,6 +1,8 @@
 OpenAI Text Completions
 ---------------------------------------
-/openai/deployments/{deployment}/chat/completions?api-version={api-version}" copy-unmatched-params="false" />
+POST /openai/deployments/{deployment}/chat/completions?api-version={api-version}" copy-unmatched-params="false" />
+---------------------------------------
+Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation. The Completions API can be used for both single-turn and multi-turn conversations.
 ---------------------------------------
 <policies>
     <inbound>

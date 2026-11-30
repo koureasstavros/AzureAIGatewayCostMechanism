@@ -1,9 +1,10 @@
 OpenAI Image Edits
 ---------------------------------------
-/openai/deployments/{deployment}/image/edits?api-version={api-version}
+POST /openai/deployments/{deployment}/image/edits?api-version={api-version}
+---------------------------------------
+Send a image file, and the model will generate the image based on the reference image file. The Image API can be used for single-turn shots.
 ---------------------------------------
 <policies>
-    <!-- Throttle, authorize, validate, cache, or transform the requests -->
     <inbound>
         <base />
 		<set-variable name="deploymentName" value="@(context.Request.MatchedParameters["deployment"])" />

@@ -1,6 +1,8 @@
 OpenAI Evals Old
 ---------------------------------------
-/openai/evals?api-version={api-version}
+POST /openai/evals?api-version={api-version}
+---------------------------------------
+Provides access to evaluation definitions through the legacy OpenAI Evals API.
 ---------------------------------------
 <policies>
     <inbound>

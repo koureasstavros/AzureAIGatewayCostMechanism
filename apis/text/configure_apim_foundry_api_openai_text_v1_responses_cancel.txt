@@ -1,6 +1,8 @@
 OpenAI Text V1 Responses Cancel
 ---------------------------------------
-/openai/v1/responses/{response_id}/cancel
+POST /openai/v1/responses/{response_id}/cancel
+---------------------------------------
+Send the response id, and the model will cancel the ongoing call.
 ---------------------------------------
 <policies>
     <inbound>

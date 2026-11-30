@@ -1,6 +1,8 @@
 OpenAI Evals V1 New Runs
 ---------------------------------------
-/api/projects/{project}/openai/v1/evals/{eval}/runs
+POST /api/projects/{project}/openai/v1/evals/{eval}/runs
+---------------------------------------
+Creates or lists runs for the specified evaluation.
 ---------------------------------------
 <policies>
     <inbound>

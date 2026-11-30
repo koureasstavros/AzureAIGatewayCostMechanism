@@ -1,6 +1,8 @@
 OpenAI Evals Old Runs
 ---------------------------------------
-/openai/evals/{eval}/runs?api-version={api-version}
+POST /openai/evals/{eval}/runs?api-version={api-version}
+---------------------------------------
+Provides access to runs for an evaluation through the legacy OpenAI Evals API.
 ---------------------------------------
 <policies>
     <inbound>

@@ -1,6 +1,6 @@
 Generic Statistics
 ---------------------------------------
-/statistics
+GET /statistics
 ---------------------------------------
 <policies>
     <inbound>

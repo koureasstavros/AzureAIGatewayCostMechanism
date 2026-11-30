@@ -1,6 +1,8 @@
 OpenAI Text V1 Embeddings
 ---------------------------------------
-/openai/v1/embeddings
+POST /openai/v1/embeddings
+---------------------------------------
+Send a structured list of input text with text, and the model will generate the embeddings for the given text. The Embeddings API can be used for single-turn shots.
 ---------------------------------------
 <policies>
     <inbound>

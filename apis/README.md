@@ -38,7 +38,9 @@ This section describes where each API operation expects the model to be specifie
 - **Anthropic Messages:** The model is specified in the request body.
 - **Anthropic V1 Messages:** The model is specified in the request body.
 
+## Foundry evaluation APIs
 
+The evaluatuib policies in `evals/` use the project-scoped route prefix `/api/projects/{project}`.
 
 # API Variable Notes
 

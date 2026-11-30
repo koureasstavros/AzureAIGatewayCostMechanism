@@ -1,6 +1,8 @@
 OpenAI Evals V1 Old Runs
 ---------------------------------------
-/openai/v1/evals/{eval}/runs
+POST /openai/v1/evals/{eval}/runs
+---------------------------------------
+Provides access to runs for an evaluation through the legacy OpenAI Evals API v1.
 ---------------------------------------
 <policies>
     <inbound>

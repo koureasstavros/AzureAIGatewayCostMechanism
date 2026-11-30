@@ -1,0 +1,29 @@
+Red Teams Runs Update Upload
+---------------------------------------
+PATCH /api/projects/{project}/redTeams/runs:updateUpload/{name}?api-version={api-version}
+---------------------------------------
+Updates the Red Teams scan-run record after the result upload.
+---------------------------------------
+<policies>
+    <inbound>
+        <base />
+        <!-- strip the caller's credentials so only the managed-identity token is sent -->
+        <set-header name="Authorization" exists-action="delete" />
+        <set-header name="api-key" exists-action="delete" />
+        <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+        <authentication-managed-identity resource="https://ai.azure.com" />
+        <set-variable name="projectName" value="@(context.Request.MatchedParameters["project"])" />
+        <set-variable name="resultName" value="@(context.Request.MatchedParameters["name"])" />
+        <set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
+        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/redTeams/runs:updateUpload/{context.Variables["resultName"]}?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>

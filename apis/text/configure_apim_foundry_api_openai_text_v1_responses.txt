@@ -1,6 +1,8 @@
 OpenAI Text V1 Responses
 ---------------------------------------
-/openai/v1/responses
+POST /openai/v1/responses
+---------------------------------------
+Send a structured list of input messages with text and/or image content, and the model will generate the next message in the conversation. The Responses API can be used for both single-turn and multi-turn conversations.
 ---------------------------------------
 <policies>
     <inbound>
