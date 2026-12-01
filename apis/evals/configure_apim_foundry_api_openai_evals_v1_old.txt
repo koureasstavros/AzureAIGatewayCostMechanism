@@ -24,7 +24,7 @@ Provides access to evaluation definitions through the legacy OpenAI Evals API v1
 </policies>
 ---------------------------------------
 {
-  "name": "booking-agent-eval",
+  "name": "sample-evaluation",
   "data_source_config": {
     "type": "custom",
     "item_schema": {
@@ -89,10 +89,10 @@ Provides access to evaluation definitions through the legacy OpenAI Evals API v1
             ]
         }
     },
-    "name": "booking-agent-eval",
+    "name": "sample-evaluation",
     "testing_criteria": [
         {
-            "id": "reply_quality-f26d9a72-2bcc-4948-9d10-9e394e2c44ee",
+            "id": "reply_quality-<redacted>",
             "type": "score_model",
             "grdr_id": null,
             "inactive_at": null,

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.46 - 2026-12-01
+
+- Added evalulators list api
+
 ## v0.0.45 - 2026-11-30
 
 - Improved evaluation and redteam apis

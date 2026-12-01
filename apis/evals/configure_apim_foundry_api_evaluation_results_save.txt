@@ -39,19 +39,19 @@ Saves the scan result reference on the evaluation result version.
 ---------------------------------------
 {
     "type": "evaluationresults",
-    "name": "f027802d-51ce-4529-b839-00bd36f0b6c9",
+    "name": "<redacted>",
     "stage": "Development",
     "version": "1",
-    "id": "azureai://accounts/hub-gpe-shared-eastus2-001/projects/proj-gpe-shared-eastus2-001/evaluationresults/f027802d-51ce-4529-b839-00bd36f0b6c9/versions/1",
+    "id": "<redacted>",
     "createdBy": {
-        "userObjectId": "12759f37-dff8-4d1d-8b5d-61c0d83d407b",
-        "userTenantId": "687e2589-2c25-4692-96ca-24a5047361a5",
-        "userName": "9f12ab4a-2d69-4730-b7df-1d28b02f87ec"
+        "userObjectId": "<redacted>",
+        "userTenantId": "<redacted>",
+        "userName": "<redacted>"
     },
     "modifiedBy": {
-        "userObjectId": "12759f37-dff8-4d1d-8b5d-61c0d83d407b",
-        "userTenantId": "687e2589-2c25-4692-96ca-24a5047361a5",
-        "userName": "9f12ab4a-2d69-4730-b7df-1d28b02f87ec"
+        "userObjectId": "<redacted>",
+        "userTenantId": "<redacted>",
+        "userName": "<redacted>"
     },
     "capabilities": [
         "UriFolder"

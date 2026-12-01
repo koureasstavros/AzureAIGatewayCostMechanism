@@ -38,7 +38,7 @@ Creates a Foundry Red Teams scan-run record for the evaluation.
     "simulationOnly": false,
     "riskCategories": [],
     "applicationScenario": "",
-    "id": "28804fbb-e07b-4b5e-bfcf-2f2ba05b0d37",
+    "id": "<redacted>",
     "displayName": "security-scan",
     "data": null,
     "tags": {},
@@ -52,8 +52,8 @@ Creates a Foundry Red Teams scan-run record for the evaluation.
     "outputs": {},
     "systemData": {
         "createdAt": "11/30/2026 10:58:37 +00:00",
-        "createdBy": "9f12ab4a-2d69-4730-b7df-1d28b02f87ec",
+        "createdBy": "<redacted>",
         "modifiedAt": "",
-        "modifiedBy": "9f12ab4a-2d69-4730-b7df-1d28b02f87ec"
+        "modifiedBy": "<redacted>"
     }
 }

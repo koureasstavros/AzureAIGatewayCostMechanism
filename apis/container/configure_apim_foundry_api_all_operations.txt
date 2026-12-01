@@ -21,7 +21,7 @@
             </expose-headers>
         </cors>
         <base />
-        <set-backend-service id="apim-generated-policy" backend-id="hub-gpe-shared-eastus2-001" />
+        <set-backend-service id="apim-generated-policy" backend-id="{backend-id}" />
         <set-variable name="yearMonth" value="@{
             return DateTime.UtcNow.ToString("yyyy-MM");
         }" />

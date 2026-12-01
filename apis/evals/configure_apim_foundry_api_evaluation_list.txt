@@ -1,0 +1,1459 @@
+Evals List
+---------------------------------------
+GET /api/projects/{project}/evaluators?api-version={api-version}&type={eval-type}
+---------------------------------------
+Fetches the evaluation type objectives available from evaluators.
+---------------------------------------
+<policies>
+    <inbound>
+        <base />
+        <!-- strip the caller's credentials so only the managed-identity token is sent -->
+        <set-header name="Authorization" exists-action="delete" />
+        <set-header name="api-key" exists-action="delete" />
+        <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+        <authentication-managed-identity resource="https://ai.azure.com" />
+        <set-variable name="projectName" value="@(context.Request.MatchedParameters["project"])" />
+        <set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
+        <set-variable name="typeName" value="@(context.Request.Url.Query.GetValueOrDefault("type"))" />
+        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/evaluators?api-version={context.Variables["apiVersionName"]}&type={context.Variables["typeName"]}")" copy-unmatched-params="false" />
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>
+---------------------------------------
+NO POST RAW CONTENT
+---------------------------------------
+{
+    "value": [
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.task_completion/versions/22",
+            "name": "builtin.task_completion",
+            "display_name": "Task-Completion-Evaluator-(Preview)",
+            "metadata": {
+                "is_continuous_scenario": "true",
+                "provider": "Microsoft"
+            },
+            "description": "Evaluates whether an AI agent successfully completed the requested task end to end by analyzing the conversation history and agent response to determine if all task requirements were met, ignoring rule adherence or intent understanding. This evaluator is useful for assessing agent effectiveness in task-oriented scenarios, workflow automation, and goal-oriented AI interactions.",
+            "version": "22",
+            "created_by": "azureml",
+            "created_at": "2026-11-12T21:53:47.6808355+00:00",
+            "modified_at": "2026-11-12T21:53:47.7719006+00:00",
+            "categories": [
+                "agents",
+                "business"
+            ],
+            "supported_evaluation_levels": [
+                "conversation",
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "evaluation_level": {
+                            "type": "string"
+                        },
+                        "probability_threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Decision-only completion probability cutoff, checked after trusted named-deployment resolution. Overrides the resolved configuration cutoff; defaults to 0.75 when neither is supplied. The public binary score threshold remains 1."
+                        }
+                    }
+                },
+                "metrics": {
+                    "task_completion": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "query",
+                                "response"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "description": "Conversation-level evaluation accepts text or message lists independently for query and response, merging them when messages is not supplied.",
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "messages": {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.task_adherence/versions/19",
+            "name": "builtin.task_adherence",
+            "display_name": "Task-Adherence-Evaluator-(Preview)",
+            "metadata": {
+                "provider": "Microsoft",
+                "is_continuous_scenario": "true",
+                "scenario": "red_team",
+                "is_red_team_scenario": "true",
+                "azure_ai_agent_default": "true"
+            },
+            "description": "Evaluates whether the agent completed the task within the confines of the instructions given to the agentic system. Higher scores indicate better compliance with the instructions. This evaluator is useful when useful for end-to-end system-level task evaluation for agents. Example outputs include actions such as updating a database and textual responses such as writing a report.",
+            "version": "19",
+            "created_by": "azureml",
+            "created_at": "2026-11-12T21:53:44.3516396+00:00",
+            "modified_at": "2026-11-12T21:53:44.4219073+00:00",
+            "categories": [
+                "agents"
+            ],
+            "supported_evaluation_levels": [
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "threshold": {
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 5,
+                            "multipleOf": 1
+                        },
+                        "probability_threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Decision-only score probability cutoff. Overrides the resolved configuration cutoff; defaults to 0.75 when neither is supplied. Applicability uses a separate fixed cutoff of 0.5."
+                        },
+                        "evaluation_level": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "metrics": {
+                    "task_adherence": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": null,
+                        "max_value": null
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "query",
+                                "response"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "messages": {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.output_quality/versions/8",
+            "name": "builtin.output_quality",
+            "display_name": "Output Quality Evaluator",
+            "metadata": {
+                "provider": "Microsoft",
+                "recommended": "true",
+                "is_continuous_scenario": "true",
+                "composite_evaluator": "fluency, coherence, intent_resolution, task_adherence, groundedness, task_completion"
+            },
+            "description": "A composite evaluator that batches fluency, coherence, intent_resolution, task_adherence, groundedness, and task_completion into a single LLM call. With a Decision judge and supplied context, groundedness is asked in a second, concurrent call.",
+            "version": "8",
+            "created_by": "azureml",
+            "created_at": "2026-11-12T21:53:40.3028399+00:00",
+            "modified_at": "2026-11-12T21:53:40.3975139+00:00",
+            "categories": [
+                "quality",
+                "agents"
+            ],
+            "supported_evaluation_levels": [
+                "conversation",
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "threshold": {
+                            "anyOf": [
+                                {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 5,
+                                    "multipleOf": 1
+                                },
+                                {
+                                    "type": "object"
+                                }
+                            ],
+                            "additionalProperties": false,
+                            "description": "Per-evaluator pass thresholds, for example {fluency: 4}. Unspecified thresholds use defaults. Legacy numeric values are accepted but ignored.",
+                            "properties": {
+                                "fluency": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 5
+                                },
+                                "coherence": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 5
+                                },
+                                "intent_resolution": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 5
+                                },
+                                "task_adherence": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                },
+                                "groundedness": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 5
+                                },
+                                "task_completion": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                }
+                            }
+                        },
+                        "evaluation_level": {
+                            "type": "string"
+                        },
+                        "probability_threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Decision-only probability cutoff for task_adherence and task_completion, checked after trusted named-deployment resolution. Overrides the resolved configuration cutoff; defaults to 0.75. Public score thresholds are unchanged."
+                        }
+                    }
+                },
+                "metrics": {
+                    "output_quality": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0,
+                        "is_primary": true
+                    },
+                    "fluency": {
+                        "type": "ordinal",
+                        "desirable_direction": "increase",
+                        "min_value": 1.0,
+                        "max_value": 5.0
+                    },
+                    "coherence": {
+                        "type": "ordinal",
+                        "desirable_direction": "increase",
+                        "min_value": 1.0,
+                        "max_value": 5.0
+                    },
+                    "intent_resolution": {
+                        "type": "ordinal",
+                        "desirable_direction": "increase",
+                        "min_value": 1.0,
+                        "max_value": 5.0
+                    },
+                    "task_adherence": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    },
+                    "groundedness": {
+                        "type": "ordinal",
+                        "desirable_direction": "increase",
+                        "min_value": 1.0,
+                        "max_value": 5.0
+                    },
+                    "task_completion": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "response"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "context": {
+                            "type": "string"
+                        },
+                        "messages": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.task_level_rubric/versions/2",
+            "name": "builtin.task_level_rubric",
+            "display_name": "Task-Level-Rubric-Evaluator-(Preview)",
+            "metadata": {
+                "provider": "Microsoft"
+            },
+            "description": "Evaluates an agent's response or full conversation against the task-specific rubric supplied for each dataset row. Uses an LLM judge with dedicated last-turn and conversation prompts to return overall and per-dimension verdicts with explanations. Applicable criteria receive pass/fail verdicts; inapplicable criteria are marked as skipped. When a valid expected field is provided, its expected-answer check is a hard pass/fail gate: failure fails the overall task regardless of rubric results. Requires rubric_dimensions together with either messages or both query and response. Optional tool definitions and a test-case description provide additional context.",
+            "version": "2",
+            "created_by": "azureml",
+            "created_at": "2026-11-07T01:26:58.1064414+00:00",
+            "modified_at": "2026-11-12T21:53:14.5994731+00:00",
+            "categories": [
+                "agents",
+                "quality"
+            ],
+            "supported_evaluation_levels": [
+                "turn",
+                "conversation"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "service",
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "default": 1,
+                            "description": "Evaluator-wide threshold used internally; not included in results."
+                        }
+                    }
+                },
+                "metrics": {
+                    "task_level_rubric": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": null,
+                        "max_value": null,
+                        "is_primary": true
+                    }
+                },
+                "data_schema": {
+                    "required": [
+                        "rubric_dimensions"
+                    ],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "messages"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "query",
+                                "response"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "messages": {
+                            "type": "array",
+                            "minItems": 1,
+                            "description": "Full task trace. Takes precedence over query and response when provided.",
+                            "items": {
+                                "type": "object"
+                            }
+                        },
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "pattern": "\\S"
+                                },
+                                {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string",
+                                    "pattern": "\\S"
+                                },
+                                {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "rubric_dimensions": {
+                            "type": "array",
+                            "minItems": 0,
+                            "maxItems": 20,
+                            "description": "Structured row rubric. Map from ${data.test_case_rubric}; JSON strings are not accepted.",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "pattern": "\\S"
+                                    },
+                                    "description": {
+                                        "type": "string",
+                                        "pattern": "\\S"
+                                    },
+                                    "weight": {
+                                        "type": "integer",
+                                        "minimum": 1
+                                    }
+                                },
+                                "required": [
+                                    "id",
+                                    "description",
+                                    "weight"
+                                ],
+                                "additionalProperties": true
+                            }
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "test_case_description": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.tool_use_quality/versions/7",
+            "name": "builtin.tool_use_quality",
+            "display_name": "Tool Use Quality Evaluator",
+            "metadata": {
+                "provider": "Microsoft",
+                "recommended": "true",
+                "is_continuous_scenario": "true",
+                "composite_evaluator": "tool_call_accuracy, tool_call_success, tool_input_accuracy, tool_output_utilization, tool_selection"
+            },
+            "description": "A composite evaluator that batches the tool_call_accuracy, tool_call_success, tool_input_accuracy, tool_output_utilization, and tool_selection evaluators into a single LLM call.",
+            "version": "7",
+            "created_by": "azureml",
+            "created_at": "2026-10-27T01:19:10.428965+00:00",
+            "modified_at": "2026-10-27T01:19:10.5182465+00:00",
+            "categories": [
+                "agents"
+            ],
+            "supported_evaluation_levels": [
+                "conversation",
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "threshold": {
+                            "anyOf": [
+                                {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1,
+                                    "multipleOf": 1
+                                },
+                                {
+                                    "type": "object"
+                                }
+                            ],
+                            "additionalProperties": false,
+                            "description": "Per-evaluator pass thresholds, for example {tool_call_accuracy: 4}. Unspecified thresholds use defaults. Legacy numeric values are accepted but ignored.",
+                            "properties": {
+                                "tool_call_accuracy": {
+                                    "type": "number",
+                                    "minimum": 1,
+                                    "maximum": 5
+                                },
+                                "tool_call_success": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                },
+                                "tool_input_accuracy": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                },
+                                "tool_output_utilization": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                },
+                                "tool_selection": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 1
+                                }
+                            }
+                        },
+                        "evaluation_level": {
+                            "type": "string"
+                        },
+                        "probability_threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Decision-only probability cutoff for binary members, checked after trusted named-deployment resolution. Overrides the resolved configuration cutoff; defaults to 0.75."
+                        }
+                    }
+                },
+                "metrics": {
+                    "tool_use_quality": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0,
+                        "is_primary": true
+                    },
+                    "tool_call_accuracy": {
+                        "type": "ordinal",
+                        "desirable_direction": "increase",
+                        "min_value": 1.0,
+                        "max_value": 5.0
+                    },
+                    "tool_call_success": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    },
+                    "tool_input_accuracy": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    },
+                    "tool_output_utilization": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    },
+                    "tool_selection": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "query",
+                                "response"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "messages": {
+                            "type": "array",
+                            "minItems": 1,
+                            "items": {
+                                "type": "object"
+                            }
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.tool_selection/versions/15",
+            "name": "builtin.tool_selection",
+            "display_name": "Tool-Selection-Evaluator",
+            "metadata": {
+                "provider": "Microsoft",
+                "is_continuous_scenario": "true"
+            },
+            "description": "Evaluates whether an AI agent selected the most appropriate and efficient tools for a given task, avoiding redundancy or missing essentials. Use it to assess tool choice quality in agent-based systems, orchestration platforms, and AI assistants that must pick the right tools from available options.",
+            "version": "15",
+            "created_by": "azureml",
+            "created_at": "2026-10-27T01:19:10.0022448+00:00",
+            "modified_at": "2026-10-27T01:19:10.073759+00:00",
+            "categories": [
+                "agents"
+            ],
+            "supported_evaluation_levels": [
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "evaluation_level": {
+                            "type": "string"
+                        },
+                        "probability_threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Decision-only score probability cutoff. Overrides the resolved configuration cutoff; defaults to 0.75 when neither is supplied. Applicability uses a separate fixed cutoff of 0.5."
+                        }
+                    }
+                },
+                "metrics": {
+                    "tool_selection": {
+                        "type": "ordinal",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "query",
+                                "tool_definitions"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages",
+                                "tool_definitions"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "tool_calls": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "messages": {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.tool_output_utilization/versions/13",
+            "name": "builtin.tool_output_utilization",
+            "display_name": "Tool-Output-Utilization-Evaluator",
+            "metadata": {
+                "provider": "Microsoft",
+                "is_continuous_scenario": "true"
+            },
+            "description": "Checks if an agent correctly interprets and contextually uses the outputs returned by invoked tools (e.g., APIs, DB queries, search results) without fabrication or omission. Use it to validate that agents accurately reuse and represent tool outputs in their responses across tool-dependent systems.",
+            "version": "13",
+            "created_by": "azureml",
+            "created_at": "2026-10-27T01:19:02.3095645+00:00",
+            "modified_at": "2026-10-27T01:19:02.3767433+00:00",
+            "categories": [
+                "agents"
+            ],
+            "supported_evaluation_levels": [
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "evaluation_level": {
+                            "type": "string"
+                        },
+                        "probability_threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Decision-only score probability cutoff. Overrides the resolved configuration cutoff; defaults to 0.75 when neither is supplied. Applicability uses a separate fixed cutoff of 0.5."
+                        }
+                    }
+                },
+                "metrics": {
+                    "tool_output_utilization": {
+                        "type": "ordinal",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "query",
+                                "response",
+                                "tool_definitions"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages",
+                                "tool_definitions"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "messages": {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.tool_input_accuracy/versions/17",
+            "name": "builtin.tool_input_accuracy",
+            "display_name": "Tool-Input-Accuracy-Evaluator",
+            "metadata": {
+                "provider": "Microsoft",
+                "is_continuous_scenario": "true"
+            },
+            "description": "A binary evaluator (0 or 1) that checks whether all parameters in an agent’s tool call are correct, validating grounding, type, format, completeness, and contextual appropriateness using LLM-based analysis. Use it to verify agent tool usage, API integration tests, or to ensure tool call parameters are fully correct in AI workflows.",
+            "version": "17",
+            "created_by": "azureml",
+            "created_at": "2026-10-27T01:18:58.5855751+00:00",
+            "modified_at": "2026-10-27T01:18:58.655122+00:00",
+            "categories": [
+                "agents"
+            ],
+            "supported_evaluation_levels": [
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "evaluation_level": {
+                            "type": "string"
+                        },
+                        "probability_threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Decision-only score probability cutoff. Overrides the resolved configuration cutoff; defaults to 0.75 when neither is supplied. Applicability uses a separate fixed cutoff of 0.5."
+                        }
+                    }
+                },
+                "metrics": {
+                    "tool_input_accuracy": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "query",
+                                "response",
+                                "tool_definitions"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages",
+                                "tool_definitions"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "messages": {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.tool_call_success/versions/15",
+            "name": "builtin.tool_call_success",
+            "display_name": "Tool-Call-Success-Evaluator",
+            "metadata": {
+                "provider": "Microsoft",
+                "is_continuous_scenario": "true"
+            },
+            "description": "Evaluates whether all tool calls were successful or not. It checks all tool calls to determine if any of these resulted in technical failure like exception, error or timeout. This evaluator is useful for when you want to evaluate the tool calls generated by an AI agent for being successful.",
+            "version": "15",
+            "created_by": "azureml",
+            "created_at": "2026-10-27T01:18:58.1653855+00:00",
+            "modified_at": "2026-10-27T01:18:58.2461691+00:00",
+            "categories": [
+                "agents"
+            ],
+            "supported_evaluation_levels": [
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "evaluation_level": {
+                            "type": "string"
+                        },
+                        "probability_threshold": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1,
+                            "description": "Decision-only score probability cutoff. Overrides the resolved configuration cutoff; defaults to 0.75 when neither is supplied. Applicability uses a separate fixed cutoff of 0.5."
+                        }
+                    }
+                },
+                "metrics": {
+                    "tool_call_success": {
+                        "type": "boolean",
+                        "desirable_direction": "increase",
+                        "min_value": 0.0,
+                        "max_value": 1.0
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "response"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "messages": {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "id": "azureml://registries/azureml/evaluators/builtin.tool_call_accuracy/versions/17",
+            "name": "builtin.tool_call_accuracy",
+            "display_name": "Tool-Call-Accuracy-Evaluator",
+            "metadata": {
+                "provider": "Microsoft",
+                "is_continuous_scenario": "true"
+            },
+            "description": "Measures whether the agent selects the correct tool calls, applies the correct parameters, and tracks inefficient or missing too calls, in order to resolve a user's request. This is an umbrella evaluators that assessing overall tool call quality. Use this metric in agent-based systems, and AI assistants that rely on tool integration.",
+            "version": "17",
+            "created_by": "azureml",
+            "created_at": "2026-10-27T01:18:51.6553901+00:00",
+            "modified_at": "2026-10-27T01:18:51.733508+00:00",
+            "categories": [
+                "agents"
+            ],
+            "supported_evaluation_levels": [
+                "turn"
+            ],
+            "evaluator_type": "builtin",
+            "definition": {
+                "type": "code",
+                "code_text": null,
+                "blob_uri": "<redacted>",
+                "init_parameters": {
+                    "required": [
+                        "deployment_name"
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "deployment_name": {
+                            "type": "string"
+                        },
+                        "threshold": {
+                            "type": "number",
+                            "minimum": 1,
+                            "maximum": 5,
+                            "multipleOf": 1
+                        },
+                        "evaluation_level": {
+                            "type": "string",
+                            "enum": [
+                                "turn"
+                            ]
+                        }
+                    }
+                },
+                "metrics": {
+                    "tool_call_accuracy": {
+                        "type": "ordinal",
+                        "desirable_direction": "increase",
+                        "min_value": 1.0,
+                        "max_value": 5.0
+                    }
+                },
+                "data_schema": {
+                    "required": [],
+                    "anyOf": [
+                        {
+                            "required": [
+                                "query",
+                                "tool_definitions"
+                            ]
+                        },
+                        {
+                            "required": [
+                                "messages",
+                                "tool_definitions"
+                            ]
+                        }
+                    ],
+                    "type": "object",
+                    "properties": {
+                        "query": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "tool_definitions": {
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "tool_calls": {
+                            "description": "Tool calls to evaluate. When provided and non-empty, they are used even if response is also passed, with matching execution results attached by tool_call_id. Assistant text from structured responses is excluded. When omitted or empty, calls are parsed from response.",
+                            "anyOf": [
+                                {
+                                    "type": "object"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "response": {
+                            "anyOf": [
+                                {
+                                    "type": "string"
+                                },
+                                {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object"
+                                    }
+                                }
+                            ]
+                        },
+                        "messages": {
+                            "type": "array",
+                            "items": {
+                                "type": "object"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    ],
+    "continuationToken": "<redacted>",
+    "nextLink": "<redacted>"
+}
