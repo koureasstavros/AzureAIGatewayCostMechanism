@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.48 - 2026-12-02
+
+- Added output details apis for evaluators
+
 ## v0.0.47 - 2026-12-02
 
 - Added optional parameters into evaluators list api
