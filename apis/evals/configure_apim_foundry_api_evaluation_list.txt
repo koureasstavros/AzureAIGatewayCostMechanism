@@ -1,8 +1,8 @@
 Evals List
 ---------------------------------------
-GET /api/projects/{project}/evaluators?api-version={api-version}&type={eval-type}
+GET /api/projects/{project}/evaluators?api-version={api-version}
 ---------------------------------------
-Fetches the evaluation type objectives available from evaluators.
+Fetches the evaluation type objectives available from evaluators. Optional query parameters: `type` and `level`.
 ---------------------------------------
 <policies>
     <inbound>
@@ -14,8 +14,9 @@ Fetches the evaluation type objectives available from evaluators.
         <authentication-managed-identity resource="https://ai.azure.com" />
         <set-variable name="projectName" value="@(context.Request.MatchedParameters["project"])" />
         <set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
-        <set-variable name="typeName" value="@(context.Request.Url.Query.GetValueOrDefault("type"))" />
-        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/evaluators?api-version={context.Variables["apiVersionName"]}&type={context.Variables["typeName"]}")" copy-unmatched-params="false" />
+        <set-variable name="optionalTypeQuery" value="@(string.IsNullOrEmpty(context.Request.Url.Query.GetValueOrDefault("type")) ? "" : "&amp;type=" + Uri.EscapeDataString(context.Request.Url.Query.GetValueOrDefault("type")))" />
+        <set-variable name="optionalLevelQuery" value="@(string.IsNullOrEmpty(context.Request.Url.Query.GetValueOrDefault("level")) ? "" : "&amp;level=" + Uri.EscapeDataString(context.Request.Url.Query.GetValueOrDefault("level")))" />
+        <rewrite-uri template="@($"/api/projects/{context.Variables["projectName"]}/evaluators?api-version={context.Variables["apiVersionName"]}{context.Variables["optionalTypeQuery"]}{context.Variables["optionalLevelQuery"]}")" copy-unmatched-params="false" />
     </inbound>
     <backend>
         <base />

@@ -2,17 +2,12 @@
 
 This section describes where each API operation expects the model to be specified.
 
-## OpenAI Completions
+## OpenAI Text
 
 - **OpenAI Completions:** The model is specified in the URL, and the temperature must be set to `1`.
 - **OpenAI V1 Completions:** The model is specified in the request body.
 - **OpenAI Responses:** The model is specified in the request body.
 - **OpenAI V1 Responses:** The model is specified in the request body.
-
-## OpenAI Embeddings
-
-- **OpenAI Embeddings:** The model is specified in the request body.
-- **OpenAI V1 Embeddings:** The model is specified in the request body.
 
 ## OpenAI Images
 
@@ -32,6 +27,11 @@ This section describes where each API operation expects the model to be specifie
 
 - **OpenAI Video Generations:** The model is specified in the URL.
 - **OpenAI V1 Video Generations:** The model is specified in the request body.
+
+## OpenAI Embeddings
+
+- **OpenAI Embeddings:** The model is specified in the request body.
+- **OpenAI V1 Embeddings:** The model is specified in the request body.
 
 ## Anthropic Messages
 
