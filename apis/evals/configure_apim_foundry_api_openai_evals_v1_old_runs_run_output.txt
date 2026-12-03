@@ -28,54 +28,82 @@ Retrieves the output for a specific evaluation run from the legacy OpenAI Evals 
 NO POST RAW CONTENT
 ---------------------------------------
 {
-    "id": "evalrun_6b096bf5f7e481919e0b8f302599ff79",
-    "object": "eval.run",
-    "created_at": 1795779574,
-    "status": "completed",
-    "data_source": {
-        "type": "jsonl",
-        "source": {
-            "type": "file_content",
-            "content": [
-                {
-                    "item": {
-                        "user_message": "What time do you close today?",
-                        "assistant_reply": "We close at 6 PM today."
-                    }
-                }
-            ]
-        }
-    },
-    "error": null,
-    "eval_id": "eval_6b096be5b6388191a3740a8a66ebbeb9",
-    "model": null,
-    "name": "run-1",
-    "per_model_usage": [
-        {
-            "model_name": "gpt-6-luna-2026-09-22",
-            "invocation_count": 1,
-            "prompt_tokens": 172,
-            "completion_tokens": 58,
-            "total_tokens": 230,
-            "cached_tokens": 0,
-            "deployment_name": "GPT6LUNA-GS"
-        }
-    ],
-    "per_testing_criteria_results": [
-        {
-            "failed": 0,
-            "passed": 1,
-            "testing_criteria": "reply_quality-f26d9a72-2bcc-4948-9d10-9e394e2c44ee",
-            "testing_criteria_id": "reply_quality-f26d9a72-2bcc-4948-9d10-9e394e2c44ee"
-        }
-    ],
-    "report_url": "https://ai.azure.com/resource/evaluation",
-    "result_counts": {
-        "errored": 0,
-        "failed": 0,
-        "passed": 1,
-        "total": 1
-    },
-    "shared_with_openai": false,
-    "metadata": {}
+	"object": "eval.run.output_item",
+	"id": "1",
+	"run_id": "evalrun_858ec594f84842488ff572480d3bcc16",
+	"eval_id": "eval_5b2beba22c4b4108877f3b39b7a00958",
+	"created_at": 1795779646,
+	"datasource_item_id": 0,
+	"datasource_item": {
+		"messages": [
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "What time do you close today?"
+					}
+				]
+			},
+			{
+				"role": "assistant",
+				"content": [
+					{
+						"type": "text",
+						"text": "We close at 6 PM today."
+					}
+				]
+			}
+		]
+	},
+	"results": [
+		{
+			"type": "azure_ai_evaluator",
+			"name": "task_completion",
+			"metric": "task_completion",
+			"score": 1.0,
+			"label": "pass",
+			"reason": "The user asked what time the business closes today, and the agent gave a direct answer: 6 PM.",
+			"threshold": 1,
+			"passed": true,
+			"status": "completed",
+			"sample": {
+				"usage": {
+					"prompt_tokens": 1767,
+					"completion_tokens": 180,
+					"total_tokens": 1947
+				},
+				"finish_reason": "stop",
+				"model": "gpt-6-luna-2026-09-22",
+				"input": [
+					{
+						"role": "user",
+						"content": "{\"messages\": \"User turn 1:\\n  What time do you close today?\\n\\nAgent turn 1:\\n  We close at 6 PM today.\", \"tool_definitions\": \"\"}"
+					}
+				],
+				"output": [
+					{
+						"role": "assistant",
+						"content": "{\n  \"reason\": \"The user asked what time the business closes today, and the agent gave a direct answer: 6 PM.\",\n  \"properties\": {\n    \"user_requests\": [\"State what time the business closes today\"],\n    \"delivered_outcome\": \"The agent answered that the business closes at 6 PM today.\",\n    \"completion_gaps\": \"None\"\n  },\n  \"score\": 1,\n  \"status\": \"completed\"\n}"
+					}
+				]
+			},
+			"properties": {
+				"user_requests": [
+					"State what time the business closes today"
+				],
+				"delivered_outcome": "The agent answered that the business closes at 6 PM today.",
+				"completion_gaps": "None",
+				"prompt_tokens": 1767,
+				"completion_tokens": 180,
+				"total_tokens": 1947,
+				"finish_reason": "stop",
+				"model": "gpt-6-luna-2026-09-22",
+				"sample_input": "[{\"role\": \"user\", \"content\": \"{\\\"messages\\\": \\\"User turn 1:\\\\n  What time do you close today?\\\\n\\\\nAgent turn 1:\\\\n  We close at 6 PM today.\\\", \\\"tool_definitions\\\": \\\"\\\"}\"}]",
+				"sample_output": "[{\"role\": \"assistant\", \"content\": \"{\\n  \\\"reason\\\": \\\"The user asked what time the business closes today, and the agent gave a direct answer: 6 PM.\\\",\\n  \\\"properties\\\": {\\n    \\\"user_requests\\\": [\\\"State what time the business closes today\\\"],\\n    \\\"delivered_outcome\\\": \\\"The agent answered that the business closes at 6 PM today.\\\",\\n    \\\"completion_gaps\\\": \\\"None\\\"\\n  },\\n  \\\"score\\\": 1,\\n  \\\"status\\\": \\\"completed\\\"\\n}\"}]"
+			}
+		}
+	],
+	"status": "completed",
+	"sample": {}
 }

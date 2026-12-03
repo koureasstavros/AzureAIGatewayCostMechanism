@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.49 - 2026-12-03
+
+- Fixed Eval Run Output response content
+
 ## v0.0.48 - 2026-12-02
 
 - Added output details apis for evaluators
