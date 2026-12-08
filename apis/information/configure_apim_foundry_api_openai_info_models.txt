@@ -1,9 +1,171 @@
 OpenAI Model Info
 ---------------------------------------
-/openai/models?api-version={api-version}
+/openai/models?api-version={api-version} (optional query: mode=models|deployments, type=msvsgithubcopilot|openaicodex)
+mode=models lists the ARM account model catalog; mode=deployments lists deployed ARM models.
 ---------------------------------------
-<set-variable name="apiVersionName" value="@(context.Request.Url.Query.GetValueOrDefault("api-version"))" />
-<rewrite-uri template="@($"/openai/models?api-version={context.Variables["apiVersionName"]}")" copy-unmatched-params="false" />
+<policies>
+    <inbound>
+        <base />
+        <set-variable name="requestMode" value='@(context.Request.Url.Query.GetValueOrDefault("mode", "deployments").ToLowerInvariant())' />
+        <set-variable name="clientType" value='@(context.Request.Url.Query.GetValueOrDefault("type", "msvsgithubcopilot").ToLowerInvariant())' />
+        <set-variable name="subscriptionId" value="<subscription-id>" />
+        <set-variable name="resourceGroupName" value="<resource-group>" />
+        <set-variable name="foundryName" value="<foundry-name>" />
+        <set-variable name="armAccountUrl" value='@("https://management.azure.com/subscriptions/" + (string)context.Variables["subscriptionId"] + "/resourceGroups/" + Uri.EscapeDataString((string)context.Variables["resourceGroupName"]) + "/providers/Microsoft.CognitiveServices/accounts/" + (string)context.Variables["foundryName"])' />
+        <send-request mode="new" response-variable-name="armResponse" timeout="30" ignore-error="true">
+            <set-url>@((string)context.Variables["armAccountUrl"] + "/" + ((string)context.Variables["requestMode"] == "models" ? "models" : "deployments") + "?api-version=2024-10-01")</set-url>
+            <set-method>GET</set-method>
+            <authentication-managed-identity resource="https://management.azure.com/" />
+        </send-request>
+        <choose>
+            <when condition='@(context.Variables["armResponse"] == null || ((IResponse)context.Variables["armResponse"]).StatusCode != 200)'>
+                <return-response>
+                    <set-status code="502" reason="Bad Gateway" />
+                    <set-header name="Content-Type" exists-action="override">
+                        <value>application/json</value>
+                    </set-header>
+                    <set-body>{"error":{"message":"Could not list models or deployments from ARM. Check the managed identity role assignment.","type":"gateway_error"}}</set-body>
+                </return-response>
+            </when>
+        </choose>
+        <choose>
+            <when condition='@((string)context.Variables["requestMode"] != "models")'>
+                <send-request mode="new" response-variable-name="catalogResponse" timeout="30" ignore-error="true">
+                    <set-url>@((string)context.Variables["armAccountUrl"] + "/models?api-version=2024-10-01")</set-url>
+                    <set-method>GET</set-method>
+                    <authentication-managed-identity resource="https://management.azure.com/" />
+                </send-request>
+                <choose>
+                    <when condition='@(context.Variables["catalogResponse"] == null || ((IResponse)context.Variables["catalogResponse"]).StatusCode != 200)'>
+                        <return-response>
+                            <set-status code="502" reason="Bad Gateway" />
+                            <set-header name="Content-Type" exists-action="override">
+                                <value>application/json</value>
+                            </set-header>
+                            <set-body>{"error":{"message":"Could not list model capabilities from ARM.","type":"gateway_error"}}</set-body>
+                        </return-response>
+                    </when>
+                </choose>
+            </when>
+        </choose>
+        <set-variable name="modelsJson" value='@{
+                    var body = ((IResponse)context.Variables["armResponse"]).Body.As&lt;JObject&gt;();
+                    bool fromModels = (string)context.Variables["requestMode"] == "models";
+                    bool codex = (string)context.Variables["clientType"] == "openaicodex";
+                    var source = body["value"] as JArray;
+                    var catalogBody = fromModels ? null : ((IResponse)context.Variables["catalogResponse"]).Body.As&lt;JObject&gt;();
+                    var catalogModels = catalogBody != null ? catalogBody["value"] as JArray : null;
+                    var result = new JArray();
+
+                    if (source != null)
+                    {
+                        foreach (var item in source)
+                        {
+                            var props = fromModels ? null : item["properties"];
+                            var modelInfo = props != null ? props["model"] : null;
+                            string state = props != null &amp;&amp; props["provisioningState"] != null ? props["provisioningState"].ToString() : "";
+                            var model = fromModels ? item : modelInfo;
+                            string format = model != null &amp;&amp; model["format"] != null ? model["format"].ToString() : "";
+                            if ((!fromModels &amp;&amp; !string.Equals(state, "Succeeded", StringComparison.OrdinalIgnoreCase))
+                                || !string.Equals(format, "OpenAI", StringComparison.OrdinalIgnoreCase))
+                            {
+                                continue;
+                            }
+
+                            string name = item["name"] != null ? item["name"].ToString() : "";
+                            var caps = (fromModels ? item["capabilities"] : props["capabilities"]) as JObject;
+                            if (!fromModels &amp;&amp; catalogModels != null &amp;&amp; modelInfo != null)
+                            {
+                                string modelName = modelInfo["name"] != null ? modelInfo["name"].ToString() : "";
+                                string modelVersion = modelInfo["version"] != null ? modelInfo["version"].ToString() : "";
+                                foreach (var catalogModel in catalogModels)
+                                {
+                                    string catalogName = catalogModel["name"] != null ? catalogModel["name"].ToString() : "";
+                                    string catalogVersion = catalogModel["version"] != null ? catalogModel["version"].ToString() : "";
+                                    string catalogFormat = catalogModel["format"] != null ? catalogModel["format"].ToString() : "";
+                                    if (string.Equals(catalogName, modelName, StringComparison.OrdinalIgnoreCase)
+                                        &amp;&amp; catalogVersion == modelVersion
+                                        &amp;&amp; string.Equals(catalogFormat, format, StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        caps = catalogModel["capabilities"] as JObject ?? caps;
+                                        break;
+                                    }
+                                }
+                            }
+                            bool chat = caps != null &amp;&amp; caps["chatCompletion"] != null &amp;&amp; caps["chatCompletion"].ToString().ToLowerInvariant() == "true";
+                            bool completion = caps != null &amp;&amp; caps["completion"] != null &amp;&amp; caps["completion"].ToString().ToLowerInvariant() == "true";
+                            bool embeddings = caps != null &amp;&amp; caps["embeddings"] != null &amp;&amp; caps["embeddings"].ToString().ToLowerInvariant() == "true";
+                            bool inference = !fromModels || (caps != null &amp;&amp; caps["inference"] != null &amp;&amp; caps["inference"].ToString().ToLowerInvariant() == "true") || chat || completion || embeddings;
+
+                            if (codex)
+                            {
+                                if (name == "" || !chat)
+                                {
+                                    continue;
+                                }
+
+                                var levels = new JArray(
+                                    new JObject(new JProperty("effort", "low"), new JProperty("description", "Low")),
+                                    new JObject(new JProperty("effort", "medium"), new JProperty("description", "Medium")),
+                                    new JObject(new JProperty("effort", "high"), new JProperty("description", "High")));
+                                result.Add(new JObject(
+                                    new JProperty("slug", name),
+                                    new JProperty("display_name", name),
+                                    new JProperty("description", name),
+                                    new JProperty("visibility", "list"),
+                                    new JProperty("supported_in_api", true),
+                                    new JProperty("default_reasoning_level", "medium"),
+                                    new JProperty("supported_reasoning_levels", levels),
+                                    new JProperty("shell_type", "shell_command"),
+                                    new JProperty("priority", result.Count),
+                                    new JProperty("support_verbosity", false),
+                                    new JProperty("truncation_policy", new JObject(
+                                        new JProperty("mode", "bytes"),
+                                        new JProperty("limit", 10000))),
+                                    new JProperty("experimental_supported_tools", new JArray()),
+                                    new JProperty("base_instructions", "")));
+                            }
+                            else
+                            {
+                                bool fineTune = caps != null &amp;&amp; caps["fineTune"] != null &amp;&amp; caps["fineTune"].ToString().ToLowerInvariant() == "true";
+                                result.Add(new JObject(
+                                    new JProperty("id", name),
+                                    new JProperty("object", "model"),
+                                    new JProperty("status", "succeeded"),
+                                    new JProperty("lifecycle_status", fromModels &amp;&amp; item["lifecycleStatus"] != null ? item["lifecycleStatus"].ToString().ToLowerInvariant().Replace("generallyavailable", "generally-available") : "generally-available"),
+                                    new JProperty("created_at", 0),
+                                    new JProperty("capabilities", new JObject(
+                                        new JProperty("inference", inference),
+                                        new JProperty("chat_completion", chat),
+                                        new JProperty("completion", completion),
+                                        new JProperty("embeddings", embeddings),
+                                        new JProperty("fine_tune", fineTune)))));
+                            }
+                        }
+                    }
+
+                    return codex
+                        ? new JObject(new JProperty("models", result)).ToString()
+                        : new JObject(new JProperty("object", "list"), new JProperty("data", result)).ToString();
+                }' />
+        <return-response>
+            <set-status code="200" reason="OK" />
+            <set-header name="Content-Type" exists-action="override">
+                <value>application/json</value>
+            </set-header>
+            <set-body>@((string)context.Variables["modelsJson"])</set-body>
+        </return-response>
+    </inbound>
+    <backend>
+        <base />
+    </backend>
+    <outbound>
+        <base />
+    </outbound>
+    <on-error>
+        <base />
+    </on-error>
+</policies>
 ---------------------------------------
 NO POST RAW CONTENT
 ---------------------------------------

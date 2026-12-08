@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.50 - 2026-12-08
+
+- Redesigned models apis to support harness model / deployment discovery
+
 ## v0.0.49 - 2026-12-03
 
 - Fixed Eval Run Output response content
