@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.0.51 - 2026-12-09
+
+- Redesigned models apis to support more harnesses and centralized variables
+
 ## v0.0.50 - 2026-12-08
 
 - Redesigned models apis to support harness model / deployment discovery
